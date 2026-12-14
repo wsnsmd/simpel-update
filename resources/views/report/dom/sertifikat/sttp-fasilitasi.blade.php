@@ -86,8 +86,15 @@
         @if(!is_null($sertifikat->spesimen))
         #tt2 {
             position: fixed;
-            bottom: {{ $sertPeserta->spesimen_bawah ?? 6.5 }}cm;
-            left: {{ $sertPeserta->spesimen_kiri ?? 12.0 }}cm;
+            bottom: {{ $cm($sertPeserta->spesimen_bawah, 6.0) }}cm;
+            left: {{ $cm($sertPeserta->spesimen_kiri, 12.0) }}cm;
+        }
+        @endif
+        @if(!is_null($sertifikat->spesimen2))
+        #tt4 {
+            position: fixed;
+            bottom: {{ $cm($sertPeserta->spesimen2_bawah, 9.0) }}cm;
+            left: {{ $cm($sertPeserta->spesimen2_kiri, 12.0) }}cm;
         }
         @endif
     </style>
@@ -249,15 +256,9 @@
                 <tr>
                     <td style="">{!! $sertifikat->jabatan2 !!}</td>
                 </tr>
-                @if(!is_null($sertifikat->spesimen2))
                 <tr>
-                    <td  style="padding-left: 0px"><img style="" src="{{ storage_path('app/' . $sertifikat->spesimen2) }}" height="100" /></td>
+                    <td style="padding-bottom: 100px">&nbsp;</td>
                 </tr>
-                @else
-                <tr>
-                    <td  style="padding-bottom: 100px">&nbsp;</td>
-                </tr>
-                @endif
                 <tr>
                     <td style="">{!! $sertifikat->nama2 !!}</td>
                 </tr>
@@ -269,6 +270,11 @@
                 </tr>
             </table>
         </div>
+        @if(!is_null($sertifikat->spesimen2))
+        <div id="tt4">
+            <img src="{{ storage_path('app/' . $sertifikat->spesimen2) }}" height="200" />
+        </div>
+        @endif
     </div>
 </body>
 
